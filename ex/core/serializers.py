@@ -9,14 +9,6 @@ class SkillSerializer(serializers.ModelSerializer):
         fields = ['id', 'name']
 
 
-class UserPublicSerializer(serializers.ModelSerializer):
-    skills = SkillSerializer(many=True)
-
-    class Meta:
-        model = User
-        fields = ['username', 'email', 'skills']
-
-
 class UserSerializer(serializers.ModelSerializer):
     skills = SkillSerializer(many=True, required=False)
     password = serializers.CharField(write_only=True, required=True, validators=[validate_password])
@@ -85,21 +77,4 @@ class ProjectSerializer(serializers.ModelSerializer):
 class ProjectCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
-        fields = ['project_name', 'description', 'maximum_collaborators']
-
-
-class CollaborationRequestSerializer(serializers.ModelSerializer):
-    user = serializers.ReadOnlyField(source='user.username')
-    project = serializers.ReadOnlyField(source='project.id')
-
-    class Meta:
-        model = CollaborationRequest
-        fields = ['id', 'project', 'user', 'message', 'status', 'created_at']
-
-
-class ApplicantSerializer(serializers.ModelSerializer):
-    skills = SkillSerializer(many=True)
-
-    class Meta:
-        model = User
-        fields = ['username', 'email', 'skills']
+        fields = ['project_name', 'description', 'maximum_collaborators', 'id']

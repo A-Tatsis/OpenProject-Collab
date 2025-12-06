@@ -2,9 +2,7 @@ from rest_framework import generics, status, permissions
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from .models import User, Skill, Project, CollaborationRequest
-from .serializers import (UserSerializer, SkillSerializer, ProjectSerializer, ProjectCreateSerializer,
-CollaborationRequestSerializer, ApplicantSerializer, UserPublicSerializer,
-PasswordChangeSerializer)
+from .serializers import (UserSerializer, SkillSerializer, ProjectSerializer, ProjectCreateSerializer, PasswordChangeSerializer)
 from django.shortcuts import get_object_or_404
 from rest_framework.decorators import action
 from django.db import models
@@ -89,7 +87,6 @@ class OpenProjectsListView(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        # Only return projects that are not completed and still have space
         return (
             Project.objects.filter(is_completed=False)
             .annotate(collaborator_count=models.Count("collaborators"))
@@ -106,7 +103,6 @@ class ExpressInterestView(APIView):
         if project.creator == request.user:
             return Response({"detail": "You cannot apply to your own project."}, status=400)
 
-        # Check if already applied
         if CollaborationRequest.objects.filter(project=project, user=request.user).exists():
             return Response({"detail": "Already applied to this project."}, status=400)
 

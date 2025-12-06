@@ -11,7 +11,6 @@ class Skill(models.Model):
 
 
 class User(AbstractUser):
-    # username, email, first_name, last_name already present
     age = models.PositiveIntegerField(null=True, blank=True)
     country = models.CharField(max_length=100, blank=True)
     residence = models.CharField(max_length=100, blank=True)
@@ -41,7 +40,6 @@ class Project(models.Model):
 
     def __str__(self):
         return self.project_name
-
 
 
 class CollaborationRequest(models.Model):

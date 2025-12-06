@@ -32,6 +32,6 @@ urlpatterns = [
     path("projects/<int:project_id>/complete/", CompleteProjectView.as_view(), name="complete-project"),
     path("projects/<int:project_id>/delete/", DeleteProjectView.as_view(), name="delete-project"),
 
-    # User stats
+    # Stats
     path("users/stats/", UserStatsView.as_view(), name="user-stats"),
 ]
